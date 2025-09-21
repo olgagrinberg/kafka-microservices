@@ -1,0 +1,35 @@
+server:
+  port: 8081
+  shutdown: graceful
+
+spring:
+  application:
+    name: KafkaProducerService
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      retries: 3
+      properties:
+        linger.ms: 1
+        enable.idempotence: true
+
+app:
+  kafka:
+    topic: message-topic
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.example.producer: INFO
+    org.springframework.kafka: INFO
